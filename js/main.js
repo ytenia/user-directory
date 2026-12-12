@@ -1,3 +1,8 @@
+// ui.js should not call fetch or localStorage directly because its
+// only responsibility is rendering DOM from the data passed to it. keeping
+// network requests and storage separate makes the UI predictable, reusable, also
+// easy to test without depending on APIs or browser storage.
+
 import { getUsers } from "./api.js";
 import { filterUsers } from "./filter.js";
 import { getPosts } from "./posts.js";
@@ -9,6 +14,7 @@ const state = {
   favs: load(KEYS.favs, []),
   search: "",
   favOnly: false,
+  sort: "name",
   openId: null,
   posts: [],
 };
@@ -18,11 +24,16 @@ const render = () =>
     filterUsers(state.users, state),
     state.favs,
     state.openId,
-    state.posts
+    state.posts,
   );
 
 document.getElementById("search").addEventListener("input", (e) => {
   state.search = e.target.value;
+  render();
+});
+
+document.getElementById("sort").addEventListener("change", (e) => {
+  state.sort = e.target.value;
   render();
 });
 
@@ -86,8 +97,3 @@ async function loadUsers(force = false) {
 
 refreshBtn.addEventListener("click", () => loadUsers(true));
 loadUsers();
-
-// ui.js should not call fetch or localStorage directly because its
-// only responsibility is rendering DOM from the data passed to it. keeping
-// network requests and storage separate makes the UI predictable, reusable, also
-// easy to test without depending on APIs or browser storage.
