@@ -17,3 +17,4 @@ npm run format — format code with Prettier
 npm test — run unit tests with node:test
 
 design phase was the hardest because figuring out how to split the code across modules (`main.js`, `filter.js`, `storage.js`, and `ui.js`) without mixing DOM updates with data logic took careful planning upfront. Once those boundaries were clear, testing and adding features became much easier.
+```

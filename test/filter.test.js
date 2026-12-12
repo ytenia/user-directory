@@ -12,7 +12,7 @@ test("search is case-insensitive", () => {
   const result = filterUsers(users, { search: "ERVIN" });
   assert.deepEqual(
     result.map((u) => u.id),
-    [2]
+    [2],
   );
 });
 
@@ -20,7 +20,7 @@ test("favorites only keeps saved ids", () => {
   const result = filterUsers(users, { favOnly: true, favs: [1, 3] });
   assert.deepEqual(
     result.map((u) => u.id),
-    [3, 1]
+    [3, 1],
   );
 });
 
